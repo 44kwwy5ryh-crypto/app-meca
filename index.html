@@ -65,13 +65,33 @@ nav a:hover,nav a:focus-visible{background:var(--blue2);outline:none}
 .sheet dt{font-weight:700}
 .sheet dd{margin:0;color:var(--mute)}
 .lead{font-size:17px;max-width:68ch;color:var(--mute)}
-.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px;align-items:center}
-.engfig{background:var(--panel);border-radius:14px;padding:16px;display:flex;justify-content:center}
-.engfig svg{width:100%;max-width:340px;height:auto}
-.steps{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
-.steps li{border:2px solid var(--line);border-radius:10px;padding:10px 14px;transition:border-color .2s,background .2s}
-.steps li.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 12%,transparent)}
-.steps b{font-family:"Barlow Condensed";font-size:21px}
+.eng{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.engcard{background:var(--bg);border:2px solid var(--ink);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.engfig{background:var(--panel);border-radius:10px;padding:10px;display:flex;justify-content:center}
+.engfig svg{width:100%;max-width:330px;max-height:52svh;height:auto}
+.mk circle{fill:var(--yel);stroke:#111;stroke-width:2}
+.mk text{font:700 13px Barlow;fill:#111;text-anchor:middle;dominant-baseline:central}
+.mk.hl circle{fill:#111;stroke:var(--yel);stroke-width:3}
+.mk.hl text{fill:var(--yel)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.arrow{width:60px;height:60px;padding:0;border-radius:50%;display:grid;place-items:center}
+.arrow svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.arrow.go{width:72px;height:72px;background:var(--yel);border-color:#111;color:#111;box-shadow:0 4px 0 #111}
+.arrow.go:active{transform:translateY(3px);box-shadow:0 1px 0 #111}
+.dots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.dot{min-height:44px;padding:4px 2px;border-radius:8px;border:2px solid var(--line);font:600 14px/1.1 Barlow;background:var(--panel)}
+@media(max-width:600px){.dn{display:none}.dot{font-size:18px}}
+.dot.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.expl2{border-radius:10px;background:var(--panel);padding:12px 14px;min-height:118px}
+.expl2 b{font:700 22px/1.1 "Barlow Condensed";display:block;margin-bottom:4px}
+.expl2 p{margin:0}
+.expl2 .facts{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-weight:600;font-size:15px}
+.legend{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.legend button{width:100%;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);background:var(--bg);font-weight:400;padding:8px 10px}
+.legend button[aria-pressed=true]{border-color:var(--ink)}
+.legend .n{width:28px;height:28px;border-radius:50%;background:var(--yel);color:#111;border:2px solid #111;display:grid;place-items:center;font-weight:700;font-size:14px}
+.legend b{display:block}
+.legend span{color:var(--mute);font-size:15px}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 16px Barlow;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 button.main{background:var(--blue);border-color:var(--blue);color:#fff}
@@ -117,6 +137,7 @@ input[type=search]{font:16px Barlow;width:100%;max-width:420px;padding:10px 14px
 .gloss span{color:var(--mute)}
 footer{background:var(--blue);color:#dfe7fb;font-size:14px}
 @media(max-width:860px){.car,.eng{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.engcard{position:sticky;top:12px}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:700;color:var(--ink)}}
 @media(prefers-reduced-motion:reduce){.gfill,.steps li{transition:none}}
 </style>
@@ -181,38 +202,46 @@ footer{background:var(--blue);color:#dfe7fb;font-size:14px}
   </div>
 </div></section>
 
-<section class="band alt" id="moteur"><div class="wrap eng">
-  <div class="engfig">
-    <svg viewBox="0 0 300 370" role="img" aria-label="Cylindre de moteur 4 temps animé">
-      <path id="inPort" d="M20,52 L112,52 L112,70 L20,70" fill="#cfe2ff" stroke="#22406a" stroke-width="2"/>
-      <path id="exPort" d="M280,52 L188,52 L188,70 L280,70" fill="#d9d9d9" stroke="#444" stroke-width="2"/>
-      <rect x="80" y="30" width="140" height="34" fill="#7b8698" stroke="#2a3140" stroke-width="2"/>
-      <rect x="86" y="64" width="128" height="190" fill="none" stroke="#2a3140" stroke-width="10"/>
-      <rect id="gas" x="91" y="64" width="118" height="60" fill="#9cc4ff"/>
-      <g id="vIn"><line x1="118" y1="10" x2="118" y2="62" stroke="#222" stroke-width="5"/><rect x="104" y="60" width="28" height="6" rx="2" fill="#222"/></g>
-      <g id="vEx"><line x1="182" y1="10" x2="182" y2="62" stroke="#222" stroke-width="5"/><rect x="168" y="60" width="28" height="6" rx="2" fill="#222"/></g>
-      <rect x="146" y="20" width="8" height="46" fill="#ddd" stroke="#333"/>
-      <g id="spark" opacity="0"><circle cx="150" cy="74" r="16" fill="#ffd21a"/><circle cx="150" cy="74" r="7" fill="#fff"/></g>
-      <line id="rod" stroke="#4f5a6e" stroke-width="12" stroke-linecap="round"/>
-      <rect id="piston" x="92" width="116" height="48" rx="4" fill="#a9b3c4" stroke="#2a3140" stroke-width="2"/>
-      <circle cx="150" cy="310" r="50" fill="none" stroke="#c9d0dc" stroke-width="2" stroke-dasharray="4 5"/>
-      <circle cx="150" cy="310" r="12" fill="#2a3140"/>
-      <line id="crank" x1="150" y1="310" stroke="#2a3140" stroke-width="14" stroke-linecap="round"/>
-      <circle id="cpin" r="7" fill="var(--yel)" stroke="#111" stroke-width="2"/>
-      <text x="20" y="24" font-size="15" fill="var(--mute)" font-family="Barlow">admission</text>
-      <text x="280" y="24" font-size="15" fill="var(--mute)" font-family="Barlow" text-anchor="end">échappement</text>
-    </svg>
-  </div>
-  <div>
-    <h2>Le moteur 4 temps</h2>
-    <p class="lead">Presque toutes les voitures essence et diesel utilisent ce cycle. Le piston monte et descend, la bielle transforme ce va-et-vient en rotation du vilebrequin. Un cycle complet = 2 tours de vilebrequin.</p>
-    <ol class="steps" id="steps"></ol>
-    <div class="btns">
-      <button class="main" id="play" type="button">Lancer le moteur</button>
-      <button id="prev" type="button">Temps précédent</button>
-      <button id="next" type="button">Temps suivant</button>
+<section class="band alt" id="moteur"><div class="wrap">
+  <h2>Le moteur 4 temps</h2>
+  <p class="lead">Presque toutes les voitures essence et diesel utilisent ce cycle. Appuie sur la flèche jaune : le piston fait un temps et l'explication s'affiche juste en dessous. Un cycle complet = 2 tours de vilebrequin.</p>
+  <div class="eng" style="margin-top:16px">
+    <div class="engcard">
+      <div class="engfig">
+        <svg viewBox="0 0 300 370" role="img" aria-label="Cylindre de moteur 4 temps animé, pièces numérotées">
+          <path d="M20,52 L112,52 L112,70 L20,70" fill="#cfe2ff" stroke="#22406a" stroke-width="2"/>
+          <path d="M280,52 L188,52 L188,70 L280,70" fill="#d9d9d9" stroke="#444" stroke-width="2"/>
+          <path id="flowIn" d="M28,61 L70,61 M62,55 L70,61 L62,67" fill="none" stroke="#1f4aa8" stroke-width="3" opacity="0"/>
+          <path id="flowEx" d="M230,61 L272,61 M264,55 L272,61 L264,67" fill="none" stroke="#555" stroke-width="3" opacity="0"/>
+          <rect x="80" y="30" width="140" height="34" fill="#7b8698" stroke="#2a3140" stroke-width="2"/>
+          <rect x="86" y="64" width="128" height="190" fill="none" stroke="#2a3140" stroke-width="10"/>
+          <rect id="gas" x="91" y="64" width="118" height="60" fill="#9cc4ff"/>
+          <g id="vIn"><line x1="118" y1="10" x2="118" y2="62" stroke="#222" stroke-width="5"/><rect x="104" y="60" width="28" height="6" rx="2" fill="#222"/></g>
+          <g id="vEx"><line x1="182" y1="10" x2="182" y2="62" stroke="#222" stroke-width="5"/><rect x="168" y="60" width="28" height="6" rx="2" fill="#222"/></g>
+          <rect x="146" y="20" width="8" height="46" fill="#ddd" stroke="#333"/>
+          <g id="spark" opacity="0"><circle cx="150" cy="74" r="16" fill="#ffd21a"/><circle cx="150" cy="74" r="7" fill="#fff"/></g>
+          <line id="rod" stroke="#4f5a6e" stroke-width="12" stroke-linecap="round"/>
+          <rect id="piston" x="92" width="116" height="48" rx="4" fill="#a9b3c4" stroke="#2a3140" stroke-width="2"/>
+          <circle cx="150" cy="310" r="50" fill="none" stroke="#c9d0dc" stroke-width="2" stroke-dasharray="4 5"/>
+          <circle cx="150" cy="310" r="12" fill="#2a3140"/>
+          <line id="crank" x1="150" y1="310" stroke="#2a3140" stroke-width="14" stroke-linecap="round"/>
+          <circle id="cpin" r="7" fill="var(--yel)" stroke="#111" stroke-width="2"/>
+          <g id="marks"></g>
+        </svg>
+      </div>
+      <div class="ctrl">
+        <button class="arrow" id="prev" type="button" aria-label="Temps précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+        <div class="dots" id="dots" role="group" aria-label="Choisir un temps"></div>
+        <button class="arrow go" id="next" type="button" aria-label="Temps suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+      </div>
+      <div class="expl2" id="expl" aria-live="polite"></div>
+      <button id="play" type="button" style="align-self:flex-start">Faire tourner en continu</button>
     </div>
-    <p style="margin-top:12px;color:var(--mute)">Diesel : pas de bougie. L'air est tellement comprimé qu'il chauffe à plus de 500 °C, et le gazole injecté s'enflamme tout seul. Électrique : pas de piston du tout, un moteur électrique tourne directement grâce aux aimants.</p>
+    <div>
+      <h3 style="margin-bottom:8px">Légende</h3>
+      <ol class="legend" id="legend"></ol>
+      <p style="margin-top:14px;color:var(--mute)">Diesel : pas de bougie. L'air est tellement comprimé qu'il chauffe à plus de 500 °C, et le gazole injecté s'enflamme tout seul. Électrique : pas de piston du tout, un moteur électrique tourne directement grâce aux aimants.</p>
+    </div>
   </div>
 </div></section>
 
@@ -345,17 +374,43 @@ hots.addEventListener("keydown", e => { const g = e.target.closest(".hs"); if (g
 chips.addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) show(c.dataset.id); });
 
 const STAGES = [
- ["Admission","Le piston descend. La soupape d'admission s'ouvre et le cylindre aspire l'air (et le carburant)."],
- ["Compression","Les deux soupapes sont fermées. Le piston remonte et écrase le mélange dans un tout petit volume."],
- ["Combustion - détente","La bougie fait une étincelle, le mélange explose et pousse violemment le piston vers le bas. C'est le seul temps moteur."],
- ["Échappement","La soupape d'échappement s'ouvre. Le piston remonte et chasse les gaz brûlés vers le pot."]
+ ["Admission","Le piston descend. La soupape d'admission s'ouvre et le cylindre aspire l'air (et le carburant).","Piston : descend ↓","Admission ouverte"],
+ ["Compression","Les deux soupapes sont fermées. Le piston remonte et écrase le mélange dans un tout petit volume.","Piston : monte ↑","Soupapes fermées"],
+ ["Combustion - détente","La bougie fait une étincelle, le mélange explose et pousse violemment le piston vers le bas. C'est le seul temps qui fait avancer la voiture.","Piston : poussé ↓","Soupapes fermées"],
+ ["Échappement","La soupape d'échappement s'ouvre. Le piston remonte et chasse les gaz brûlés vers le pot.","Piston : monte ↑","Échappement ouverte"]
 ];
-const stepsEl = document.getElementById("steps");
-stepsEl.innerHTML = STAGES.map((s,i) => `<li data-i="${i}"><b>${i+1}. ${s[0]}</b><br>${s[1]}</li>`).join("");
+const LEG = [
+ ["Soupape d'admission","S'ouvre pour laisser entrer l'air et le carburant."],
+ ["Soupape d'échappement","S'ouvre pour laisser sortir les gaz brûlés."],
+ ["Bougie d'allumage","Fait l'étincelle qui enflamme le mélange (moteur essence)."],
+ ["Conduit d'admission","Amène l'air frais vers le cylindre."],
+ ["Conduit d'échappement","Envoie les gaz brûlés vers le pot d'échappement."],
+ ["Culasse","Le couvercle du moteur : elle porte les soupapes et la bougie."],
+ ["Chambre de combustion","L'espace au-dessus du piston où le mélange explose."],
+ ["Piston","Monte et descend dans le cylindre, reçoit la poussée de l'explosion."],
+ ["Cylindre","Le tube dans lequel coulisse le piston."],
+ ["Bielle","Relie le piston au vilebrequin."],
+ ["Vilebrequin","Transforme le va-et-vient du piston en rotation, qui part vers la boîte de vitesses."]
+];
+const MK = [[98,14],[202,14],[150,8],[42,61],[258,61],[208,40],[180,94],null,[86,200],null,[150,310]];
 const $ = id => document.getElementById(id);
+$("marks").innerHTML = LEG.map((l,i) => `<g class="mk" id="mk${i}"><circle r="11"/><text>${i+1}</text></g>`).join("");
+MK.forEach((m,i) => { if (m) $("mk"+i).setAttribute("transform", `translate(${m[0]},${m[1]})`); });
+$("legend").innerHTML = LEG.map((l,i) => `<li><button type="button" data-i="${i}" aria-pressed="false"><span class="n">${i+1}</span><span><b>${l[0]}</b><span>${l[1]}</span></span></button></li>`).join("");
+$("legend").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const on = b.getAttribute("aria-pressed") !== "true";
+  $("legend").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed","false")); document.querySelectorAll(".mk").forEach(m => m.classList.remove("hl"));
+  if (on) { b.setAttribute("aria-pressed","true"); $("mk"+b.dataset.i).classList.add("hl"); } });
+$("dots").innerHTML = STAGES.map((s,i) => `<button class="dot" type="button" data-i="${i}" aria-label="Temps ${i+1} : ${s[0]}">${i+1}<span class="dn">. ${s[0].split(" ")[0]}</span></button>`).join("");
 const GAS = ["#9cc4ff","#5f8fe0","#ff8a1e","#9a9a9a"];
-let ang = 0, playing = false, last = 0, target = null;
+let ang = 0, playing = false, last = 0, target = null, shown = -1;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function explain(){
+  document.querySelectorAll(".dot").forEach(d => d.classList.toggle("on", +d.dataset.i === shown));
+  if (shown < 0) { $("expl").innerHTML = `<b>Prêt à démarrer</b><p>Le piston est tout en haut (point mort haut). Appuie sur la flèche jaune pour faire le 1er temps.</p>`; return; }
+  const s = STAGES[shown];
+  $("expl").innerHTML = `<b>Temps ${shown+1} sur 4 · ${s[0]}</b><p>${s[1]}</p><div class="facts"><span>${s[2]}</span><span>${s[3]}</span></div>`;
+  if (!S.stages.includes(shown)) { S.stages.push(shown); save(); }
+}
 function drawEng(){
   const th = (ang % 360) * Math.PI / 180, r = 50, l = 130, cx = 150, cy = 310;
   const px = cx + r * Math.sin(th), py = cy - r * Math.cos(th);
@@ -365,13 +420,16 @@ function drawEng(){
   $("rod").setAttribute("x1", px); $("rod").setAttribute("y1", py); $("rod").setAttribute("x2", cx); $("rod").setAttribute("y2", pin);
   $("crank").setAttribute("x2", px); $("crank").setAttribute("y2", py);
   $("cpin").setAttribute("cx", px); $("cpin").setAttribute("cy", py);
-  const st = Math.floor((ang % 720) / 180);
-  $("gas").setAttribute("height", Math.max(0, top - 64)); $("gas").setAttribute("fill", GAS[st]);
-  $("vIn").setAttribute("transform", st === 0 ? "translate(0,12)" : "");
-  $("vEx").setAttribute("transform", st === 3 ? "translate(0,12)" : "");
-  const a = ang % 720; $("spark").setAttribute("opacity", a >= 355 && a < 400 ? 1 : 0);
-  stepsEl.querySelectorAll("li").forEach(li => li.classList.toggle("on", +li.dataset.i === st));
-  if (!S.stages.includes(st)) { S.stages.push(st); save(); }
+  $("mk7").setAttribute("transform", `translate(150,${top+24})`);
+  $("mk9").setAttribute("transform", `translate(${cx+(px-cx)*.35},${pin+(py-pin)*.35})`);
+  const st = Math.floor((ang % 720) / 180), live = shown >= 0;
+  $("gas").setAttribute("height", Math.max(0, top - 64)); $("gas").setAttribute("fill", live ? GAS[st] : GAS[0]);
+  $("vIn").setAttribute("transform", live && st === 0 ? "translate(0,12)" : "");
+  $("vEx").setAttribute("transform", live && st === 3 ? "translate(0,12)" : "");
+  $("flowIn").setAttribute("opacity", live && st === 0 ? 1 : 0);
+  $("flowEx").setAttribute("opacity", live && st === 3 ? 1 : 0);
+  const a = ang % 720; $("spark").setAttribute("opacity", live && a >= 360 && a < 410 ? 1 : 0);
+  if (playing && st !== shown) { shown = st; explain(); }
 }
 function loop(t){
   if (!playing && target === null) return;
@@ -382,21 +440,24 @@ function loop(t){
   drawEng();
   requestAnimationFrame(loop);
 }
-function go(st){
-  playing = false; $("play").textContent = "Lancer le moteur";
-  const t = ((st % 4) + 4) % 4 * 180 + 1;
-  if (reduce) { ang = t; drawEng(); return; }
-  const was = target; target = t; last = 0; if (was === null) requestAnimationFrame(loop);
+function stopPlay(){ playing = false; $("play").textContent = "Faire tourner en continu"; }
+function playStage(k){
+  stopPlay();
+  shown = ((k % 4) + 4) % 4; explain();
+  ang = shown * 180; const end = shown * 180 + 179.5;
+  if (reduce) { ang = end; drawEng(); return; }
+  const was = target; target = end; last = 0; drawEng(); if (was === null) requestAnimationFrame(loop);
 }
+$("next").addEventListener("click", () => playStage(shown + 1));
+$("prev").addEventListener("click", () => playStage(shown < 0 ? 3 : shown - 1));
+$("dots").addEventListener("click", e => { const d = e.target.closest(".dot"); if (d) playStage(+d.dataset.i); });
 $("play").addEventListener("click", () => {
-  playing = !playing; target = null; $("play").textContent = playing ? "Couper le moteur" : "Lancer le moteur";
-  if (playing && reduce) { playing = false; go(Math.floor((ang % 720) / 180) + 1); return; }
-  if (playing) { last = 0; requestAnimationFrame(loop); }
+  if (playing || reduce) { stopPlay(); if (reduce) playStage(shown + 1); return; }
+  playing = true; target = null; $("play").textContent = "Arrêter le moteur";
+  if (shown < 0) { shown = 0; ang = 0; explain(); }
+  last = 0; requestAnimationFrame(loop);
 });
-$("next").addEventListener("click", () => go(Math.floor((ang % 720) / 180) + 1));
-$("prev").addEventListener("click", () => go(Math.floor((ang % 720) / 180) - 1));
-stepsEl.addEventListener("click", e => { const li = e.target.closest("li"); if (li) go(+li.dataset.i); });
-ang = 1; drawEng();
+explain(); drawEng();
 
 const ENT = [
  ["Huile moteur","Lubrifie les pièces qui frottent, évite que le moteur se grippe.","15 000 à 30 000 km ou 1 an","Jauge à huile : moteur froid, voiture à plat, niveau entre les deux repères."],
